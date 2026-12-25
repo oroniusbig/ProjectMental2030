@@ -38,10 +38,23 @@ Copy this template for each lesson:
 ### Lesson 0: Setup
 **Date:** 2026-12-25
 **Computer:** ORONIUSLAPTOP
-**Status:** Partly done. Setup confirmed. Git explanation partly done.
+**Status:** Complete. Setup confirmed, External Script Editor set, Git explained (merge conflicts moved to the revisit list).
 **Covered:** Installed tools: Unity 6000.3.5f2 (via Unity Hub), Visual Studio Community 2026, GitHub Desktop, and Git. Git basics: commit saves a snapshot in the history on this computer. Push sends commits to GitHub. Pull brings in other computers' commits, so pull before starting work. Git merges automatically when two people change different parts of a file. A merge conflict happens when both change the same part, and a person must choose.
 **Built:** Nothing in code. No game files changed.
 **Explained back:** Partly. Commit, push, and pull were right after hints. Merge conflicts needed a worked example. The owner first answered "I don't know," then got both merge cases right.
 **Still unclear:** Merge conflicts in a real file, not just the paragraph example.
 **Revisit:** Merge conflicts vs automatic merges. The habit of pulling before you start work.
-**Next step:** Confirm Unity's External Script Editor is Visual Studio 2026. Confirm GitHub Desktop's Changes tab is empty (or list what it shows). Then move on to Lesson 1 when the owner is ready.
+**Next step:** None. Lesson 0 is complete.
+
+---
+
+### Lesson 1: GameObjects and components
+**Date:** 2026-12-25
+**Computer:** ORONIUSLAPTOP
+**Status:** In progress.
+**Covered:** Everything in a scene is a GameObject. Components add behavior to a GameObject: Transform (position, rotation, scale), Camera, CharacterController, and your own scripts. The Inspector shows a selected GameObject's components.
+**Built:** Not yet.
+**Explained back:** Not yet.
+**Still unclear:** Not yet.
+**Revisit:** None yet.
+**Next step:** Owner looks at the player in SampleScene: which GameObjects are in the Hierarchy, and which components the player has in the Inspector. Then the owner explains it back.
