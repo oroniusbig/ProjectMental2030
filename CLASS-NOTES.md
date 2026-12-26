@@ -16,6 +16,8 @@ This is the running log of lessons. Read it at the start of every session, and a
 Concepts the owner should review again before moving on. Remove an item once the owner explains it back correctly.
 
 - Merge conflicts vs automatic merges (Lesson 0). Owner needed a worked example. Explain back without a hint before removing.
+- Default components by object type: Transform on every object, Sprite Renderer for 2D, Mesh Renderer and Box Collider for a 3D Cube (Lesson 1).
+- Speed times `Time.deltaTime` as a per-frame step (Lesson 2). Owner needed several hints, so explain it back without hints once the movement script exists.
 
 ## Lesson log
 
@@ -51,10 +53,23 @@ Copy this template for each lesson:
 ### Lesson 1: GameObjects and components
 **Date:** 2026-12-25
 **Computer:** ORONIUSLAPTOP
-**Status:** In progress.
-**Covered:** Everything in a scene is a GameObject. Components add behavior to a GameObject: Transform (position, rotation, scale), Camera, CharacterController, and your own scripts. The Inspector shows a selected GameObject's components.
-**Built:** Not yet.
-**Explained back:** Not yet.
-**Still unclear:** Not yet.
-**Revisit:** None yet.
-**Next step:** Owner looks at the player in SampleScene: which GameObjects are in the Hierarchy, and which components the player has in the Inspector. Then the owner explains it back.
+**Status:** Complete. The hands-on build was skipped at the owner's request.
+**Covered:** Everything in a scene is a GameObject. Components add behavior to a GameObject: Transform (position, rotation, scale), Camera, CharacterController, and your own scripts. The Inspector shows a selected GameObject's components. A script is a component (a MonoBehaviour), and that is how `PlayerCam.cs` runs on its GameObject.
+**Built:** Nothing. The owner skipped the build task and explained back instead.
+**Explained back:** Mostly. The owner described a GameObject as the object in the scene, components as its behavior, and scripts as components. The owner named Transform as a default component. The owner said Sprite Renderer is also a default. I corrected that: Sprite Renderer is for 2D images, and an empty GameObject has only Transform. The owner said the player has no third default component. I didn't check that in SampleScene.
+**Still unclear:** Which default components an object gets depending on its type (Sprite Renderer for 2D, Mesh Renderer and Box Collider for a 3D Cube).
+**Revisit:** Default components by object type. The owner should explain it back once they've checked the Inspector on a Cube.
+**Next step:** None. Lesson 1 is complete.
+
+---
+
+### Lesson 2: How scripts run every frame (Update)
+**Date:** 2026-12-26
+**Computer:** ORONIUSLAPTOP
+**Status:** Complete.
+**Covered:** A frame is one pass through the game loop. Unity calls `Update` once per frame on each enabled script. Movement per frame is speed times `Time.deltaTime`, the length of the last frame in seconds. That keeps the distance per second the same at any frame rate: a slower computer moves more per frame over fewer frames, and a faster one moves less per frame over more frames.
+**Built:** Nothing in code. The owner worked the numbers by hand: 3 units per second at 30 fps (0.1 per frame) and at 120 fps (0.025 per frame).
+**Explained back:** Mostly. The owner explained the frame-count and distance-per-frame trade-off. Owner needed hints for `Time.deltaTime` and for the per-frame formula (speed times deltaTime), and answered "I don't know" several times before getting each step.
+**Still unclear:** Writing the per-frame formula in code. Not yet tested in a script.
+**Revisit:** Speed times `Time.deltaTime` as a per-frame step. Explain it back without hints once the movement script exists.
+**Next step:** Owner writes the movement line in their own script when the walking code is started.
