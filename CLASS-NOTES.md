@@ -18,6 +18,7 @@ Concepts the owner should review again before moving on. Remove an item once the
 - Merge conflicts vs automatic merges (Lesson 0). Owner needed a worked example. Explain back without a hint before removing.
 - Default components by object type: Transform on every object, Sprite Renderer for 2D, Mesh Renderer and Box Collider for a 3D Cube (Lesson 1).
 - Actions vs bindings: the script asks for an action such as "Attack," and the input asset holds the key or button (Lesson 3). Owner needed a hint.
+- Button vs Value, and why Move is a Value with Vector2 (Lesson 4). Owner needed many hints. Explain back without hints once the Move action exists.
 - Speed times `Time.deltaTime` as a per-frame step (Lesson 2). Owner needed several hints, so explain it back without hints once the movement script exists.
 
 ## Lesson log
@@ -87,3 +88,16 @@ Copy this template for each lesson:
 **Still unclear:** Creating an Input Actions asset in Unity. Not done yet.
 **Revisit:** Actions vs bindings. Explain back without hints once the walking script uses an action.
 **Next step:** Owner creates an Input Actions asset with a Move action when starting the walking code.
+
+---
+
+### Lesson 4: Reading input every frame
+**Date:** 2026-12-26
+**Computer:** ORONIUSLAPTOP
+**Status:** Concept complete. The Move action and the movement script are not built yet.
+**Covered:** A script reads an action's current value every frame, turns it into a direction, and moves the character by direction × speed × `Time.deltaTime`. Action Type: a Button gives one on/off value, and a Value gives an amount that changes while held. Control Type: Vector2 holds two numbers (x for left/right, y for forward/back). Movement happens on a flat plane, so two numbers are enough; up/down is gravity's job. Holding W and D gives one Vector2 of (1, 1). One Button can't hold that, because each Button gives one on/off answer.
+**Built:** Nothing in code. The Move action isn't created yet.
+**Explained back:** Partly. The owner reasoned that the game moves on a plane, not in space, and got Vector2 with one hint. The owner got (1, 1) for W+D after several hints. The owner explained that one Button holds one value, but only after several hints. The Action Type choice (Value) took many hints, and the owner needed a light-switch and steering-wheel analogy.
+**Still unclear:** Why Value is the Action Type, in the owner's own words without hints. How the keys combine into one Vector2 in a binding (the composite; not covered yet).
+**Revisit:** Button vs Value (Lesson 4). Explain it back without hints once the Move action exists. Vector2 for a 3D game (the plane idea).
+**Next step:** Owner creates the Move action with Value and Vector2, adds the WASD binding, and reports what the binding list shows. Then the first movement script.
