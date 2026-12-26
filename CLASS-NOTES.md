@@ -6,7 +6,7 @@ This is the running log of lessons. Read it at the start of every session, and a
 
 ## Open decisions
 
-- [ ] Input system: Unity's new Input System (recommended, handles keyboard, mouse, and gamepad) or the legacy Input Manager. Owner to decide.
+- [x] Input system: New Input System, decided by the owner in Lesson 3. Already set up in the project: `com.unity.inputsystem` 1.17.0 in `Packages/manifest.json`, and `activeInputHandler: 1` in `ProjectSettings/ProjectSettings.asset`.
 - [x] Unity version: 6000.3.5f2 (from `ProjectSettings/ProjectVersion.txt`). Installed on ORONIUSLAPTOP.
 - [ ] Unity's External Script Editor set to Visual Studio 2026? Owner to check in Edit > Preferences > External Tools.
 - [ ] Uncommitted work in the repo (`Assets/Scripts/PlayerCam.cs`, `SampleScene.unity`, `.idea/`, `ProjectSettings/SceneTemplateSettings.json`). At session 1, `git status` was clean, and these files are already tracked and committed. Owner to check GitHub Desktop's Changes tab and update this item.
@@ -17,6 +17,7 @@ Concepts the owner should review again before moving on. Remove an item once the
 
 - Merge conflicts vs automatic merges (Lesson 0). Owner needed a worked example. Explain back without a hint before removing.
 - Default components by object type: Transform on every object, Sprite Renderer for 2D, Mesh Renderer and Box Collider for a 3D Cube (Lesson 1).
+- Actions vs bindings: the script asks for an action such as "Attack," and the input asset holds the key or button (Lesson 3). Owner needed a hint.
 - Speed times `Time.deltaTime` as a per-frame step (Lesson 2). Owner needed several hints, so explain it back without hints once the movement script exists.
 
 ## Lesson log
@@ -73,3 +74,16 @@ Copy this template for each lesson:
 **Still unclear:** Writing the per-frame formula in code. Not yet tested in a script.
 **Revisit:** Speed times `Time.deltaTime` as a per-frame step. Explain it back without hints once the movement script exists.
 **Next step:** Owner writes the movement line in their own script when the walking code is started.
+
+---
+
+### Lesson 3: Input Actions (New Input System)
+**Date:** 2026-12-26
+**Computer:** ORONIUSLAPTOP
+**Status:** Complete.
+**Covered:** An action is a name for something the player does (Move, Attack). Bindings are the physical controls that trigger an action (W, a gamepad stick, a mouse button). The script asks for the action, not the key, so adding gamepad support later only means adding bindings. The project is already set up for the New Input System.
+**Built:** Nothing in code. The Input Actions asset isn't created yet.
+**Explained back:** Mostly. The owner said the binding assignment changes, not the script, and that the input system knows the key, so the script doesn't need to. The owner needed a remote analogy and a hint for the "Attack" question.
+**Still unclear:** Creating an Input Actions asset in Unity. Not done yet.
+**Revisit:** Actions vs bindings. Explain back without hints once the walking script uses an action.
+**Next step:** Owner creates an Input Actions asset with a Move action when starting the walking code.
