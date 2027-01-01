@@ -11,6 +11,14 @@ This is the running log of lessons. Read it at the start of every session, and a
 - [ ] Unity's External Script Editor set to Visual Studio 2026? Owner to check in Edit > Preferences > External Tools.
 - [ ] Uncommitted work in the repo (`Assets/Scripts/PlayerCam.cs`, `SampleScene.unity`, `.idea/`, `ProjectSettings/SceneTemplateSettings.json`). At session 1, `git status` was clean, and these files are already tracked and committed. Owner to check GitHub Desktop's Changes tab and update this item.
 
+## How to approach writing code
+
+The owner knows C# syntax from college. The gap is deciding what to write and in what order (raised in Lesson 4). Method for every script:
+
+1. Write the steps in plain English as comments, one per line. No C# yet.
+2. For each step, ask two things: what does the script need to remember (a variable), and which Unity call gives it to me?
+3. Write one step, test it (`Debug.Log` or run the game), then move on.
+
 ## Revisit list
 
 Concepts the owner should review again before moving on. Remove an item once the owner explains it back correctly.
@@ -19,6 +27,8 @@ Concepts the owner should review again before moving on. Remove an item once the
 - Default components by object type: Transform on every object, Sprite Renderer for 2D, Mesh Renderer and Box Collider for a 3D Cube (Lesson 1).
 - Actions vs bindings: the script asks for an action such as "Attack," and the input asset holds the key or button (Lesson 3). Owner needed a hint.
 - Button vs Value, and why Move is a Value with Vector2 (Lesson 4). Owner needed many hints. Explain back without hints once the Move action exists.
+- Where lookups belong: `FindAction` in `Start` (once), the result stored in a variable, and read in `Update`. Owner reached this with hints (Lesson 4 coding). Explain it back without hints.
+- Variables and syntax in code: declared above `Start` when they must survive between frames; declared inside `Update` when they're used in one frame. Angle brackets hold types, parentheses hold inputs. Owner needed many hints on syntax (Lesson 4 coding).
 - Speed times `Time.deltaTime` as a per-frame step (Lesson 2). Owner needed several hints, so explain it back without hints once the movement script exists.
 
 ## Lesson log
@@ -94,10 +104,11 @@ Copy this template for each lesson:
 ### Lesson 4: Reading input every frame
 **Date:** 2026-12-26
 **Computer:** ORONIUSLAPTOP
-**Status:** Concept complete. The Move action and the movement script are not built yet.
+**Status:** Concept complete. Setup done, code in progress.
 **Covered:** A script reads an action's current value every frame, turns it into a direction, and moves the character by direction × speed × `Time.deltaTime`. Action Type: a Button gives one on/off value, and a Value gives an amount that changes while held. Control Type: Vector2 holds two numbers (x for left/right, y for forward/back). Movement happens on a flat plane, so two numbers are enough; up/down is gravity's job. Holding W and D gives one Vector2 of (1, 1). One Button can't hold that, because each Button gives one on/off answer.
-**Built:** Nothing in code. The Move action isn't created yet.
+**Built:** Input Actions asset `PlayerInput` with a Player map and a Move action (Value, Vector 2). Move has a 2D Vector composite bound to W, A, S, D. A Player GameObject with CharacterController and PlayerInput (Actions set to the asset, Default Map Player, Behavior left at Send Messages). `PlayerMovement.cs` is attached to Player. Code so far: `Start` gets `playerInput` and `move = playerInput.actions.FindAction("Move")`. `Update` reads `Vector2 moveVector = move.ReadValue<Vector2>()` and builds `Vector3 movementDirection = new Vector3(moveVector.x, 0, moveVector.y)`. The owner chose to read the action in `Update`.
+**Where we left off:** The setup is done and the direction is built. Remaining steps, in order: (1) move the "read current move value" comment back above the `moveVector` line; (2) add a speed variable and multiply the direction by it; (3) multiply by `Time.deltaTime`; (4) move the character with the CharacterController; (5) decide how to handle diagonals (W+D gives (1, 1), which is longer than (1, 0)); (6) test in Play mode. Nothing is committed yet.
 **Explained back:** Partly. The owner reasoned that the game moves on a plane, not in space, and got Vector2 with one hint. The owner got (1, 1) for W+D after several hints. The owner explained that one Button holds one value, but only after several hints. The Action Type choice (Value) took many hints, and the owner needed a light-switch and steering-wheel analogy.
-**Still unclear:** Why Value is the Action Type, in the owner's own words without hints. How the keys combine into one Vector2 in a binding (the composite; not covered yet).
+**Still unclear:** Why Value is the Action Type, in the owner's own words without hints. Why diagonal walking might be faster (vector length) once the speed step is reached. Naming style: camelCase for variables (`moveVector`, not `MoveVector`).
 **Revisit:** Button vs Value (Lesson 4). Explain it back without hints once the Move action exists. Vector2 for a 3D game (the plane idea).
-**Next step:** Owner creates the Move action with Value and Vector2, adds the WASD binding, and reports what the binding list shows. Then the first movement script.
+**Next step:** Owner continues `PlayerMovement.cs` from "Where we left off" above, one step at a time, in Visual Studio. Tutor reviews each step and asks guiding questions; no code is given unless the owner is stuck after hints.
